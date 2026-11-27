@@ -39,6 +39,8 @@ export function createStore(dataFile) {
   }
 
   return {
+    load,
+
     async list() {
       return todos.map((t) => ({ ...t }));
     },
