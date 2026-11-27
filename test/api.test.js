@@ -12,9 +12,9 @@ async function startServer() {
   const store = createStore(dataFile);
   await store.load();
   const app = createApp({ store, distDir: path.join(dir, 'no-dist') });
-  const server = app.listen(0, '127.0.0.1');
+  const server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const base = `http://localhost:${server.address().port}`;
   return {
     base,
     dataFile,
